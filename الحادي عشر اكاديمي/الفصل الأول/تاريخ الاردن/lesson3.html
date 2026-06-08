@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>خريطة مملكة الأنباط - التصميم المطرز</title>
+    <!-- استدعاء خطوط عربية فاخرة -->
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #691421;
+            --teal: #0d2e2b;
+            --teal-light: #184d48;
+            --gold: #D4AF37;
+            --gold-light: #fce7b6;
+            --cream: #f4e9d8;
+            --rope: #b89345;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #081413; /* خلفية داكنة جداً */
+            background-image: 
+                /* تأثير نسيج القماش (Noise/Texture) */
+                url('data:image/svg+xml;utf8,<svg width="6" height="6" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L6,6 M6,0 L0,6" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></svg>'),
+                radial-gradient(circle at 50% 0%, #153a36 0%, #081413 80%);
+            background-attachment: fixed;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--cream);
+            padding-top: 80px; /* مسافة للشريط العلوي */
+            min-height: 100vh;
+        }
+
+        /* --- شريط التنقل (تطريز علوي) --- */
+        .navbar-wrapper {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: var(--burgundy);
+            background-image: url('data:image/svg+xml;utf8,<svg width="4" height="4" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L4,4" stroke="rgba(0,0,0,0.2)" stroke-width="1"/></svg>');
+            border-bottom: 3px dashed var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+            z-index: 1000;
+            padding: 10px 5px;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 5px 15px;
+        }
+        .navbar::-webkit-scrollbar { display: none; }
+
+        /* أزرار على شكل بطاقات قماشية */
+        .nav-btn {
+            background: var(--teal-light);
+            border: 2px solid var(--gold);
+            color: var(--gold-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 16px;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px; right: 2px; bottom: 2px;
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .nav-btn.active {
+            background: var(--gold);
+            color: var(--burgundy);
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transform: scale(1.05);
+        }
+        .nav-btn.active::before {
+            border-color: var(--burgundy);
+        }
+
+        /* --- الحاوية الرئيسية --- */
+        .infographic-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 15px 50px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* الحبل القماشي المركزي (المتصل) */
+        .central-rope {
+            position: absolute;
+            top: 50px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--rope),
+                var(--rope) 5px,
+                #8a6b2d 5px,
+                #8a6b2d 10px
+            );
+            border-left: 1px solid #4a3611;
+            border-right: 1px solid #4a3611;
+            border-radius: 10px;
+            z-index: 0;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --- الشارة المثمنة (العقدة الرئيسية) --- */
+        .octagon-wrapper {
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.6));
+            margin-bottom: 40px;
+            z-index: 2;
+        }
+
+        .octagon-badge {
+            background: var(--burgundy);
+            background-image: url('data:image/svg+xml;utf8,<svg width="10" height="10" xmlns="http://www.w3.org/2000/svg"><path d="M0,10 L10,0" stroke="rgba(0,0,0,0.2)" stroke-width="2"/></svg>');
+            color: var(--gold-light);
+            width: 220px;
+            height: 100px;
+            clip-path: polygon(20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%, 0 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 26px;
+            font-weight: bold;
+            position: relative;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        /* خط الخياطة الذهبي داخل المثمن */
+        .octagon-badge::after {
+            content: '';
+            position: absolute;
+            top: 5px; left: 5px; right: 5px; bottom: 5px;
+            clip-path: polygon(20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%, 0 50%);
+            border: 2px dashed var(--gold);
+            pointer-events: none;
+        }
+
+        /* --- العقد الفرعية (قطع قماش مخيطة) --- */
+        .branch-box {
+            background: var(--teal);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            width: 90%;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.6), inset 0 0 50px rgba(0,0,0,0.5);
+            padding: 2px; /* لحمل الخياطة الداخلية */
+        }
+
+        .branch-inner {
+            border: 1px dashed var(--gold);
+            border-radius: 10px;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .branch-title {
+            background: var(--burgundy);
+            color: var(--gold-light);
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 22px;
+            text-align: center;
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            margin-top: -35px; /* يبرز للأعلى كالرقعة */
+            align-self: center;
+            position: relative;
+        }
+
+        /* --- الأوراق (البطاقات التفصيلية) --- */
+        .leaf-box {
+            background: var(--cream);
+            color: #2c1e16;
+            border-radius: 6px;
+            padding: 12px 15px;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.6;
+            border-right: 5px solid var(--burgundy);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            position: relative;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+        }
+
+        /* مسمار معدني/ذهبي للزينة */
+        .leaf-box::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -12px;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, var(--gold-light), #947113);
+            border-radius: 50%;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+            border: 1px solid #4a3611;
+        }
+
+        /* مؤثرات الظهور */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <div class="navbar-wrapper">
+        <div class="navbar" id="navbar"></div>
+    </div>
+
+    <!-- حاوية الخريطة العمودية -->
+    <div class="infographic-container" id="content-area">
+        <!-- يتم توليد المحتوى هنا عبر الجافاسكربت -->
+    </div>
+
+    <script>
+        // البيانات كاملة
+        const mapData = [
+            {
+                title: "1. المكان والنشأة",
+                root: "النشأة والمكان",
+                branches: [
+                    {
+                        name: "الموقع والنشأة",
+                        leaves: [
+                            "الأصل: قبائل عربية هاجرت من شبه الجزيرة.",
+                            "المكان والزمن: جنوب الأردن - القرن 6 ق.م (العصر الحديدي).",
+                            "الامتداد: شمالاً دمشق، غرباً غزة، جنوباً مدائن صالح."
+                        ]
+                    },
+                    {
+                        name: "العاصمة (البترا)",
+                        leaves: [
+                            "اللقب: المدينة الوردية المذهلة.",
+                            "أسباب الاختيار: طرق التجارة، الحصانة، ينابيع المياه.",
+                            "محطات: اكتشفها بيركهارت 1812، عجائب الدنيا 2007."
+                        ]
+                    },
+                    {
+                        name: "مدينة أم الجمال",
+                        leaves: [
+                            "الموقع: شرق المفرق، مركز تجاري ومصدر للمواشي.",
+                            "البناء: حصون وكنائس بحجر بازلتي ونظام مائي عبقري.",
+                            "التراث: أُدرجت على لائحة التراث العالمي عام 2024م."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "2. الحكم والمجتمع",
+                root: "الدولة والمجتمع",
+                branches: [
+                    {
+                        name: "نظام الحكم",
+                        leaves: [
+                            "الطبيعة: نظام ملكي وراثي مزدهر.",
+                            "عبادة 1 والحارث 3: توسعة المملكة وسك النقود بدمشق.",
+                            "الحارث الرابع: الأطول حكماً والأكثر ازدهاراً."
+                        ]
+                    },
+                    {
+                        name: "حقوق المرأة",
+                        leaves: [
+                            "الاستقلالية: حق الوراثة والتملك والتصرف بالأملاك.",
+                            "السياسة: بروز دورها في السياسة والحكم.",
+                            "مثال حي: الملكة (شقيلات) حكمت كوصية على العرش."
+                        ]
+                    },
+                    {
+                        name: "الديانة",
+                        leaves: [
+                            "الارتباط: ديانة العرب قبل الإسلام.",
+                            "أشهر الآلهة: ذو الشرى، اللات، العزى، وشيع القوم.",
+                            "العبادة: بالمرتفعات وجنبات الطرق مع تقديم القرابين."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "3. الثقافة والعمران",
+                root: "الثقافة والعمارة",
+                branches: [
+                    {
+                        name: "المظاهر العمرانية",
+                        leaves: [
+                            "الأنماط: النحت من الأعلى للأسفل، والأحجار المشذبة.",
+                            "معالم البترا: السيق، الخزنة، المدرج، قصر البنت.",
+                            "مواقع أخرى: البيضا، السيق البارد، خربة الذريح."
+                        ]
+                    },
+                    {
+                        name: "اللغة والكتابة",
+                        leaves: [
+                            "اللغة: الآرامية (بأحرف نبطية).",
+                            "لغة التجارة: اليونانية للتجارة الخارجية.",
+                            "نقش فهرو: بأم الجمال ومكتوب بالخط النبطي المتأخر."
+                        ]
+                    },
+                    {
+                        name: "الإدارة الحديثة",
+                        leaves: [
+                            "سلطة إقليم البترا التنموي السياحي.",
+                            "التأسيس: 2009م باستقلال مالي وإداري.",
+                            "الأهداف: تنمية الإقليم وتطوير المجتمع المحلي."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "4. الاقتصاد",
+                root: "الاقتصاد النبطي",
+                branches: [
+                    {
+                        name: "الزراعة والري",
+                        leaves: [
+                            "الحل المائي: حفر خزانات صخرية وبناء سدود وقنوات.",
+                            "التقنيات: بناء مصاطب جبلية لمنع انجراف التربة.",
+                            "المحاصيل: القمح، الشعير، الزيتون والعنب."
+                        ]
+                    },
+                    {
+                        name: "الصناعة",
+                        leaves: [
+                            "الاستخراج: الملح والقار من البحر الميت، والنحاس من عربة.",
+                            "الفخار النبطي: متميز برقته وجمال زخارفه.",
+                            "أخرى: الأسلحة، الحلي، النسيج، والأخشاب."
+                        ]
+                    },
+                    {
+                        name: "التجارة",
+                        leaves: [
+                            "الموقع: توسط الطرق بين اليمن والشام.",
+                            "عوامل النجاح: سفن البحر، حاميات عسكرية للأمن.",
+                            "الخدمات: حماية القوافل، تزويدها بالجمال، وفرض الضرائب."
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "5. السقوط",
+                root: "الضعف والنهاية",
+                branches: [
+                    {
+                        name: "الأسباب السياسية",
+                        leaves: [
+                            "الضعف: تراجع قوة بعض ملوك الأنباط أواخر العهد.",
+                            "التوسع الروماني: احتلالهم لبلاد الشام (64 ق.م).",
+                            "المنافسة: نقل الرومان مركز التجارة لتدمر لضرب الأنباط."
+                        ]
+                    },
+                    {
+                        name: "الأسباب الاقتصادية",
+                        leaves: [
+                            "السيطرة: تحكم الرومان بالطرق التجارية البرية.",
+                            "المنع البحري: حرمان الأنباط من البحر الأحمر.",
+                            "العزل: فقدان موانئ البحر المتوسط."
+                        ]
+                    },
+                    {
+                        name: "النهاية",
+                        leaves: [
+                            "التاريخ: عام 106 ميلادي.",
+                            "الاحتلال: على يد الإمبراطور الروماني (تراجان).",
+                            "المصير: ضم البترا لتصبح جزءاً من (الولاية العربية)."
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        function initNav() {
+            const navbar = document.getElementById('navbar');
+            mapData.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn ${index === 0 ? 'active' : ''}`;
+                btn.innerText = item.title;
+                btn.onclick = () => {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderMap(index);
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+                navbar.appendChild(btn);
+            });
+        }
+
+        function renderMap(index) {
+            const container = document.getElementById('content-area');
+            const data = mapData[index];
+            
+            let html = `
+                <div class="central-rope"></div>
+                
+                <div class="octagon-wrapper fade-in" style="animation-delay: 0s;">
+                    <div class="octagon-badge">${data.root}</div>
+                </div>
+            `;
+
+            data.branches.forEach((branch, i) => {
+                let leavesHtml = '';
+                branch.leaves.forEach(leaf => {
+                    leavesHtml += `<div class="leaf-box">${leaf}</div>`;
+                });
+
+                html += `
+                    <div class="branch-box fade-in" style="animation-delay: ${0.1 * (i + 1)}s;">
+                        <div class="branch-inner">
+                            <div class="branch-title">${branch.name}</div>
+                            ${leavesHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        window.onload = () => {
+            initNav();
+            renderMap(0);
+        };
+    </script>
+</body>
+</html>
